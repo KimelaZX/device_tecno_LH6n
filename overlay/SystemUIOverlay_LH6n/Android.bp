@@ -5,7 +5,7 @@
 //
 
 runtime_resource_overlay {
-    name: "FrameworksResOverlay_X6532",
+    name: "SystemUIOverlay_LH6n",
     sdk_version: "current",
     resource_dirs: ["res"],
     vendor: true,

@@ -98,7 +98,7 @@ PRODUCT_PACKAGES += \
 # Display
 PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.1-service \
-    android.hardware.memtrack-service.mediatek-mali
+    android.hardware.memtrack-service.mediatek
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -114,7 +114,6 @@ PRODUCT_COPY_FILES += \
 
 # Dynamic Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
-PRODUCT_BUILD_SUPER_PARTITION := false
 
 PRODUCT_PACKAGES += \
     fastbootd
@@ -359,7 +358,5 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/wifi/,$(TARGET_COPY_OUT_VENDOR)/etc/wifi)
 
 # Inherit the proprietary files
-$(call inherit-product, vendor/infinix/LH6n/LH6n-vendor.mk)
+$(call inherit-product, vendor/tecno/LH6n/LH6n-vendor.mk)
 
-# Inherit the sign keys
-$(call inherit-product, vendor/lineage-priv/keys/keys.mk)

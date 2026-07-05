@@ -19,6 +19,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'device/tecno/LH6n',
     'hardware/mediatek',
     'hardware/mediatek/libmtkperf_client',
     'vendor/tecno/LH6n'
@@ -57,11 +58,11 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/hw/wpa_supplicant': blob_fixup()
         .replace_needed('libcrypto.so', 'libcrypto-v33.so')
         .replace_needed('libssl.so', 'libssl-v33.so'),
-    ('vendor/lib64/lib3a.flash.so', 'vendor/lib64/libSQLiteModule_VER_ALL.so'): blob_fixup()
+    'vendor/lib64/lib3a.flash.so' : blob_fixup()
         .add_needed('liblog.so'),
     'vendor/lib64/libmnl.so' : blob_fixup()
         .add_needed('libcutils.so'),
-    ('vendor/lib/libnvram.so', 'vendor/lib64/libnvram.so', 'vendor/lib64/libsysenv.so') : blob_fixup()
+    ('vendor/lib/libnvram.so', 'vendor/lib64/libnvram.so', 'vendor/lib64/libsysenv.so', 'vendor/lib/libsysenv.so') : blob_fixup()
         .add_needed('libbase_shim.so'),
     ('vendor/bin/hw/android.hardware.usb@1.2-service-mediatekv2'): blob_fixup()
         .add_needed('libbase_shim.so'),
@@ -70,7 +71,19 @@ blob_fixups: blob_fixups_user_type = {
     ('vendor/bin/hw/mtkfusionrild'): blob_fixup()
         .add_needed('libbase_shim.so'),
     'vendor/lib64/hw/hwcomposer.mt6768.so' : blob_fixup()
-        .add_needed('libprocessgroup_shim.so')
+        .add_needed('libprocessgroup_shim.so'),
+    ('vendor/lib64/vendor.silead.hardware.fingerprintext@1.0.so', 'vendor/lib64/vendor.silead.hardware.fingerprintext@1.0-adapter-helper.so'): blob_fixup()
+        .replace_needed('libhidlbase.so', 'libhidlbase-v32.so'),
+    ('vendor/lib64/libtranssion_bodybeauty.so'): blob_fixup()
+        .clear_symbol_version('AHardwareBuffer_allocate')
+        .clear_symbol_version('AHardwareBuffer_createFromHandle')
+        .clear_symbol_version('AHardwareBuffer_describe')
+        .clear_symbol_version('AHardwareBuffer_getNativeHandle')
+        .clear_symbol_version('AHardwareBuffer_lock')
+        .clear_symbol_version('AHardwareBuffer_lockPlanes')
+        .clear_symbol_version('AHardwareBuffer_release')
+        .clear_symbol_version('AHardwareBuffer_unlock'),
+
 }  # fmt: skip
 
 module = ExtractUtilsModule(

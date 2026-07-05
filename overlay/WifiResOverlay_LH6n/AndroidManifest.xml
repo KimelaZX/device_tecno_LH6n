@@ -5,11 +5,12 @@
   SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.android.telephony.overlay.X6532">
+    package="com.android.wifi.resources.LH6n">
 
     <application android:hasCode="false" />
     <overlay
-      android:targetPackage="com.android.phone"
+      android:targetPackage="com.android.wifi.resources"
+      android:targetName="WifiCustomization"
       android:isStatic="true"
-      android:priority="1"/>
+      android:priority="0"/>
 </manifest>

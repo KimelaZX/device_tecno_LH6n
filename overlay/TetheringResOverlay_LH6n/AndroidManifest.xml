@@ -5,7 +5,7 @@
   SPDX-License-Identifier: Apache-2.0
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.android.networkstack.tethering.X6532">
+    package="com.android.networkstack.tethering.LH6n">
 
     <application android:hasCode="false" />
     <overlay

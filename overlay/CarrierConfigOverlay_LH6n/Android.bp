@@ -5,8 +5,8 @@
 //
 
 runtime_resource_overlay {
-    name: "TelephonyOverlay_X6532",
+    name: "CarrierConfigOverlay_LH6n",
     sdk_version: "current",
-    resource_dirs: ["res"],
-    vendor: true,
+    product_specific: true,
+    aaptflags: ["--keep-raw-values"]
 }

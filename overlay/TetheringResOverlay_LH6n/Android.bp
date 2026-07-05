@@ -5,8 +5,8 @@
 //
 
 runtime_resource_overlay {
-    name: "CarrierConfigOverlay_X6532",
+    name: "TetheringResOverlay_LH6n",
     sdk_version: "current",
-    product_specific: true,
-    aaptflags: ["--keep-raw-values"]
+    resource_dirs: ["res"],
+    vendor: true,
 }

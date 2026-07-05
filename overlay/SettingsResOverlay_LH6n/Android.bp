@@ -5,7 +5,7 @@
 //
 
 runtime_resource_overlay {
-    name: "SettingsResOverlay_X6532",
+    name: "SettingsResOverlay_LH6n",
     sdk_version: "current",
     vendor: true,
 }
