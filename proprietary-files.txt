@@ -469,7 +469,6 @@ vendor/lib64/libmtkcam_dpe.so
 vendor/lib64/libcamalgo.vsf.so
 vendor/lib64/libcamalgo.n3d.so
 
-
 # Connectivity
 vendor/bin/wmt_launcher
 vendor/bin/wmt_loader

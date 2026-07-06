@@ -1,3 +1,5 @@
+import /system_ext/etc/init/hw/init.usb.rc
+
 on early-init
     write /sys/module/musb_hdrc/parameters/kernel_init_done 1
 on init
@@ -112,6 +114,32 @@ on charger
     mount functionfs adb /dev/usb-ffs/adb rmode=0770,fmode=0660,uid=2000,gid=2000,no_disconnect=1
     setprop sys.usb.configfs 1
     setprop vendor.usb.controller "musb-hdrc"
+
+# midi for kpoc
+on property:ro.bootmode=charger && property:ro.debuggable=0
+    setprop sys.usb.config kpoc_midi
+
+on property:ro.bootmode=charger && property:ro.debuggable=1 && property:ro.vendor.usb.kpoc_adb=0
+    setprop sys.usb.config kpoc_midi
+
+on property:sys.usb.config=kpoc_midi && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "kpoc_midi"
+    write /config/usb_gadget/g1/idProduct 0x2046
+    symlink /config/usb_gadget/g1/functions/midi.gs5 /config/usb_gadget/g1/configs/b.1/f1
+    write /config/usb_gadget/g1/UDC ${vendor.usb.controller}
+
+# adb for kpoc
+on property:ro.bootmode=charger && property:ro.debuggable=1 && property:ro.vendor.usb.kpoc_adb=1
+    setprop sys.usb.config kpoc_adb
+
+on property:sys.usb.config=kpoc_adb && property:sys.usb.configfs=1
+    start kpoc_adbd
+
+on property:sys.usb.ffs.ready=1 && property:sys.usb.config=kpoc_adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "kpoc_adb"
+    write /config/usb_gadget/g1/idProduct 0x201C
+    symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1
+    write /config/usb_gadget/g1/UDC ${vendor.usb.controller}
 
 ### more command at init.usb.configfs.rc ###
 on property:sys.usb.config=none && property:sys.usb.configfs=1
@@ -889,6 +917,11 @@ on property:vendor.usb.config=*
     setprop sys.usb.config ${vendor.usb.config}
 ### vendor process end ###
 
+### test command start ###
+on property:vendor.usb.test=*
+    setprop sys.usb.config none
+    setprop sys.usb.config ${vendor.usb.test}
+### test command end ###
 
 on property:vendor.usb.printk=*
 	write /proc/sys/kernel/printk ${vendor.usb.printk}
@@ -896,4 +929,14 @@ on property:vendor.usb.printk=*
 on property:persist.vendor.usb.printk=*
 	setprop vendor.usb.printk ${persist.vendor.usb.printk}
 
+on property:vendor.usb.testmode=0
+	write /proc/mtk_usb/testmode "0"
+on property:vendor.usb.testmode=1
+	write /proc/mtk_usb/testmode "test SE0 NAK"
+on property:vendor.usb.testmode=2
+	write /proc/mtk_usb/testmode "test J"
+on property:vendor.usb.testmode=3
+	write /proc/mtk_usb/testmode "test K"
+on property:vendor.usb.testmode=4
+	write /proc/mtk_usb/testmode "test packet"
 ### PLATFORM VARIANT, cat $rc_file | grep write | sort | grep -vE "android0|usb20_phy" | awk '{print $2}' | uniq ###

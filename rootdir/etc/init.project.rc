@@ -40,8 +40,6 @@ on post-fs-data
     chmod 0660 /dev/spm
     chown system system /dev/spm
 
-
-
 on init
     # Refer to http://source.android.com/devices/tech/storage/index.html
     # It said, "Starting in Android 4.4, multiple external storage devices are surfaced to developers through
@@ -63,9 +61,18 @@ on property:sys.boot_completed=1
     write /sys/kernel/tracing/instances/mmstat/buffer_size_kb 16
     write /sys/kernel/tracing/instances/mmstat/events/mmstat/enable 1
     write /sys/kernel/tracing/instances/mmstat/tracing_on 1
-    write /proc/sys/vm/watermark_scale_factor 20
-    write /proc/sys/vm/extra_free_kbytes 13500
-    write /proc/sys/vm/min_free_kbytes 7555
 
+#SPD: modify cpu shares by tianhao.chen at 20240315 start
+    write /dev/cpuctl/top-app/cpu.shares 5120
+    write /dev/cpuctl/foreground/cpu.shares 4196
+#SPD: modify cpu shares by tianhao.chen at 20240315 end
 
-    write /proc/sys/vm/swappiness 180
+#SPD add for Memfusion2_2 by tianhao.chen 20240315 start
+on property:sys.boot_completed=1 && property:persist.vendor.swapfile_enable=true && property:ro.vendor.memfusion2_2.support=true
+    swapon_all /vendor/etc/memfusion2/fstab.enableswap_wb
+#SPD add for Memfusion2_2 by tianhao.chen 20240315 start
+
+#BSP add for swappiness watermark_scale_factor by xiayu.ye 20240422 start
+    write /proc/sys/vm/swappiness 150
+    write /proc/sys/vm/watermark_scale_factor 10
+#BSP add for swappiness watermark_scale_factor by xiayu.ye 20240422 end
